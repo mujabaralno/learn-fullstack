@@ -4,6 +4,7 @@ import { db } from "./prisma/db.js";
 import bcrypt from "bcrypt";
 import session from "express-session";
 import { requireAuth } from "./middleware/auth.js";
+import cors from 'cors'
 
 const app: Express = express();
 
@@ -23,6 +24,8 @@ app.use(
     cookie: { httpOnly: true, sameSite: "lax", secure: false },
   }),
 );
+
+app.use(cors({ origin: "http://localhost:5173", credentials: true }))
 
 app.post("/register", async (req: Request, res: Response) => {
   const parsed = createUserSchema.safeParse(req.body);
