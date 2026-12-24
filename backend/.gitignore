@@ -1,1 +1,8 @@
 /node_modules
+.agents/
+.claude/
+.cursor/
+.devin/
+node_modules/
+dist/
+.env
