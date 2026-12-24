@@ -5,8 +5,19 @@ capabilities {
   +postgresDriver
 }
 
+model User {
+  id Int @id @default(autoincrement())
+  email String @unique
+  passwordHash String 
+  note Note[]
+  createdAt DateTime @default(now())
+}
+
 model Note {
     id Int @id @default(autoincrement())
+    authorId Int 
+    author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
     text String
+    @@index([authorId])
     createdAt DateTime @default(now())
 }
