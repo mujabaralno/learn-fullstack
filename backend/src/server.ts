@@ -3,7 +3,7 @@ import { createNoteSchema } from "./validations/schema.js";
 
 const app: Express = express();
 
-const port = process.env.PORT;
+const port = Number(process.env.PORT) || 3000;
 
 app.use(express.json());
 
