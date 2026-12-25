@@ -1,0 +1,43 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model User {
+  id        Int                @id @default(autoincrement())
+  email     String             @unique
+  passwordHash String
+  name      String
+  role String @default("user")
+  bookings Booking[]
+  createdAt DateTime           @default(now())
+}
+
+model Field {
+  id Int @id @default(autoincrement())
+  name String @unique
+  pricePerHour Int
+  description String
+  imageUrl String
+  bookings Booking[]
+  createdAt DateTime @default(now())
+}
+
+model Booking {
+  id Int @id @default(autoincrement())
+  userId Int
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+  fieldId Int
+  field Field @relation(fields: [fieldId], references: [id], onDelete:  Cascade)
+  @@index([fieldId])
+  startAt DateTime
+  endAt DateTime
+  createdAt DateTime @default(now())
+}
+
+
+
+
